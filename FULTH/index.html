@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Federal University of Lafia Teaching Hospital</title>
+<style>
+    :root {
+        --primary: #006666;
+        --secondary: #00a3a3;
+        --light: #f4f9f9;
+        --dark: #003333;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        background-color: var(--light);
+        color: var(--dark);
+    }
+
+    .logo{
+        font-family: 'Poppins', sans-serif;
+    }
+    /* Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+    }
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    nav .logo-img {
+        height: 40px;
+        width: 40px;
+        object-fit: contain;
+    }
+    nav .logo {
+        color: white;
+        font-size: 1.2em;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+    nav ul li a:hover {
+        color: var(--secondary);
+    }
+    /* Hero section */
+    .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0, 102, 102, 0.144), rgba(0, 102, 102, 0.218)),
+                    url('./dreamy-interior-mall.jpg') no-repeat center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 0 20px;
+    }
+    .hero h1 {
+        font-size: 2.8em;
+        animation: fadeInDown 1s ease-in-out;
+    }
+    .hero p {
+        margin: 20px 0;
+        font-size: 1.2em;
+        animation: fadeInUp 1s ease-in-out;
+    }
+    .hero .btn {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    .btn-primary {
+        background: var(--secondary);
+        color: white;
+    }
+    .btn-primary:hover {
+        background: var(--light);
+        color: var(--primary);
+    }
+    .btn-secondary {
+        background: white;
+        color: var(--primary);
+    }
+    .btn-secondary:hover {
+        background: var(--secondary);
+        color: white;
+    }
+    /* Sections */
+    section {
+        padding: 60px 20px;
+        max-width: 1200px;
+        margin: auto;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+    }
+    section.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--primary);
+    }
+    /* Services Section */
+    .services {
+      padding: 40px;
+      background: #e9ecef;
+      text-align: center;
+    }
+    .services h2 {
+      margin-bottom: 20px;
+      color: #005f73;
+    }
+    .service-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 250px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .card i {
+      font-size: 2rem;
+      color: #0a9396;
+      margin-bottom: 10px;
+    }
+    /* Footer */
+    footer {
+        background: var(--primary);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    /* Animations */
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+        nav ul {
+            flex-direction: column;
+            background: var(--primary);
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 200px;
+            display: none;
+        }
+        nav ul.active {
+            display: flex;
+        }
+        .menu-toggle {
+            display: block;
+            color: white;
+            cursor: pointer;
+        }
+    }
+    @media (min-width: 769px) {
+        .menu-toggle {
+            display: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-left">
+        <img src="FUTHLLogo.jpeg" alt="Hospital Logo" class="logo-img">
+        <div class="logo">Federal University Teaching Hospital, Lafia</div>
+    </div>
+    <div class="menu-toggle">☰</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="report.html">Report</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero" id="home">
+    <h1>Welcome to Federal University Teaching Hospital, Lafia</h1>
+    <p>Providing exceptional healthcare, education, and research to serve the community.</p>
+    <div>
+        <button class="btn btn-primary">Learn More</button>
+        <button class="btn btn-secondary">Contact Us</button>
+    </div>
+</div>
+
+<!-- About -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>Federal University of Lafia Teaching Hospital is committed to providing quality healthcare services, advanced medical training, and cutting-edge research to improve the health and well-being of our community.</p>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+        <i>🩺</i>
+        <h3>General Medicine</h3>
+        <p>Comprehensive healthcare services for all ages.</p>
+      </div>
+      <div class="card">
+        <i>🏥</i>
+        <h3>Specialized Clinics</h3>
+        <p>Expert care in cardiology, neurology, and more.</p>
+      </div>
+      <div class="card">
+        <i>👩‍⚕️</i>
+        <h3>Nursing Care</h3>
+        <p>Compassionate and professional nursing support.</p>
+      </div>
+    </div>
+</section>
+
+<!-- Departments -->
+<section id="departments" class="services">
+    <h2>Our Departments</h2>
+    <div class="service-cards">
+      <div class="card">
+        <i>🩺</i>
+        <h3>Clinical Department</h3>
+        <p>Comprehensive healthcare services for all ages.</p>
+      </div>
+      <div class="card">
+        <i>🏥</i>
+        <h3>Non-Clinical Department</h3>
+        <p>Expert care in administration, research, and more.</p>
+      </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@fulth.edu.ng | Phone: +234-XXX-XXXX</p>
+</section>
+
+<footer>
+    &copy; 2025 Federal University of Lafia Teaching Hospital. All Rights Reserved.
+</footer>
+
+<script>
+    // Menu toggle
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+        document.querySelector('nav ul').classList.toggle('active');
+    });
+
+    // Scroll animation
+    const sections = document.querySelectorAll('section');
+    const reveal = () => {
+        sections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if(top < window.innerHeight - 100) {
+                sec.classList.add('show');
+            }
+        });
+    }
+    window.addEventListener('scroll', reveal);
+    reveal();
+</script>
+
+</body>
+</html>
